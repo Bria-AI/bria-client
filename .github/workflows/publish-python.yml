@@ -28,9 +28,7 @@ jobs:
       - name: Build package
         run: uv build
       - name: Publish to PyPI
-        env:
-          UV_PUBLISH_USERNAME: __token__
-          UV_PUBLISH_PASSWORD: ${{ secrets.PYPI_AUTH_TOKEN }}
+        # Trusted publishing (id-token: write above), no API token needed.
         run: uv publish
       - name: Upload wheel to release
         uses: softprops/action-gh-release@v2
